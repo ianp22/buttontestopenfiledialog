@@ -1,0 +1,12 @@
+double avgHeartRate = query.Average(x => x.HeartRate);
+                double avgSpeed = query.Average(x => x.Speed);
+                double avgCadence = query.Average(x => x.Cadence);
+                double avgAltitude = query.Average(x => x.Altitude);
+
+                // Show in TextBoxes
+                textBoxHeartRate.Text = avgHeartRate.ToString("F2");
+                textBoxSpeed.Text = avgSpeed.ToString("F2");
+                textBoxCadence.Text = avgCadence.ToString("F2");
+                textBoxAltitude.Text = avgAltitude.ToString("F2");
+            }
+        }

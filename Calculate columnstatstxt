@@ -1,0 +1,22 @@
+public Dictionary<string, (double Avg, double Min, double Max)> CalculateColumnStats(DataGridView grid)
+{
+    int rowCount = grid.AllowUserToAddRows ? grid.Rows.Count - 1 : grid.Rows.Count;
+
+    return grid.Columns
+        .Cast<DataGridViewColumn>()
+        .ToDictionary(
+            col => col.HeaderText,
+            col =>
+            {
+                var values = Enumerable.Range(0, rowCount)
+                    .Select(i => grid.Rows[i].Cells[col.Index].Value)
+                    .Where(val => val != null && double.TryParse(val.ToString(), out _))
+                    .Select(val => Convert.ToDouble(val))
+                    .ToList();
+
+                if (values.Count == 0)
+                    return (0.0, 0.0, 0.0);
+
+                return (values.Average(), values.Min(), values.Max());
+            });
+}
